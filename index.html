@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -37,7 +37,6 @@
             background-image: 
                 radial-gradient(ellipse at 20% 20%, rgba(139, 158, 139, 0.08) 0%, transparent 50%),
                 radial-gradient(ellipse at 80% 80%, rgba(212, 165, 116, 0.06) 0%, transparent 50%);
-            overflow-x: hidden;
         }
 
         header {
@@ -50,7 +49,6 @@
             font-weight: 300;
             font-size: 2rem;
             letter-spacing: 0.15em;
-            color: var(--text);
         }
 
         .subtitle {
@@ -60,7 +58,6 @@
             text-transform: uppercase;
         }
 
-        /* Screens */
         .screen {
             display: none;
             width: 100%;
@@ -79,7 +76,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Buttons */
         .btn {
             background: var(--bg-warm);
             border: 1px solid rgba(139, 158, 139, 0.3);
@@ -98,7 +94,6 @@
         .btn:hover, .btn:active {
             background: var(--accent);
             color: white;
-            transform: scale(1.02);
         }
 
         .btn-large {
@@ -127,6 +122,11 @@
             justify-content: center;
             gap: 0.5rem;
             margin-top: 1rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         /* Stats bar */
@@ -160,51 +160,61 @@
             text-transform: uppercase;
         }
 
-        /* Phase steps indicator */
+        /* Phase steps */
         .phase-steps {
             display: flex;
-            justify-content: center;
-            gap: 0.4rem;
-            margin: 1rem 0;
+            justify-content: space-between;
+            gap: 0.3rem;
+            margin: 0.5rem 0 1.5rem 0;
             width: 100%;
+            padding: 0 0.5rem;
         }
 
         .phase-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             flex: 1;
-            max-width: 60px;
+        }
+
+        .phase-step-bar {
+            width: 100%;
             height: 6px;
             background: var(--bg-warm);
             border-radius: 3px;
             transition: all 0.3s ease;
-            position: relative;
+            margin-bottom: 6px;
         }
 
-        .phase-step.active {
+        .phase-step.active .phase-step-bar {
             background: var(--accent);
+            box-shadow: 0 0 10px rgba(139, 158, 139, 0.6);
         }
 
-        .phase-step.done {
+        .phase-step.done .phase-step-bar {
             background: var(--accent-deep);
         }
 
         .phase-step-label {
-            position: absolute;
-            bottom: -18px;
-            left: 50%;
-            transform: translateX(-50%);
             font-size: 0.55rem;
             color: var(--text-soft);
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            opacity: 0.6;
+            transition: all 0.2s;
         }
 
         .phase-step.active .phase-step-label {
             opacity: 1;
             color: var(--accent-deep);
+            font-weight: 400;
         }
 
-        /* Phase display */
+        .phase-step.done .phase-step-label {
+            opacity: 0.8;
+        }
+
+        /* Phase container */
         .phase-container {
             text-align: center;
             padding: 1rem;
@@ -220,7 +230,6 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.6rem;
             font-weight: 400;
-            color: var(--text);
             margin-bottom: 0.5rem;
         }
 
@@ -232,12 +241,12 @@
             margin: 0 auto;
         }
 
-        /* Timer circle */
+        /* Timer */
         .timer-container {
             position: relative;
-            width: 160px;
-            height: 160px;
-            margin: 1.5rem auto;
+            width: 150px;
+            height: 150px;
+            margin: 1.2rem auto;
         }
 
         .timer-container svg {
@@ -258,7 +267,7 @@
         .timer-container .progress {
             stroke: var(--accent);
             stroke-linecap: round;
-            transition: stroke-dashoffset 0.3s linear;
+            transition: stroke-dashoffset 0.2s linear;
         }
 
         .timer-text {
@@ -272,16 +281,7 @@
             color: var(--text);
         }
 
-        .timer-text.pulse {
-            animation: pulse 0.5s ease;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.1); }
-        }
-
-        /* Breathing */
+        /* Prep */
         .breath-circle {
             width: 120px;
             height: 120px;
@@ -301,7 +301,6 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.3rem;
             text-align: center;
-            color: var(--text);
             line-height: 1.6;
             margin: 1rem 0;
         }
@@ -327,7 +326,7 @@
             transform: scale(1.3);
         }
 
-        /* Quality rating */
+        /* Quality */
         .quality-section {
             margin: 1.5rem 0;
             text-align: center;
@@ -385,7 +384,6 @@
 
         .history-date {
             font-size: 0.85rem;
-            color: var(--text);
         }
 
         .history-meta {
@@ -396,15 +394,6 @@
             color: var(--text-soft);
         }
 
-        .history-quality {
-            display: flex;
-            gap: 2px;
-        }
-
-        .history-quality span {
-            color: var(--highlight);
-        }
-
         .delete-btn {
             background: transparent;
             border: none;
@@ -413,7 +402,6 @@
             padding: 0.3rem;
             font-size: 0.9rem;
             opacity: 0.4;
-            transition: opacity 0.2s;
         }
 
         .delete-btn:hover {
@@ -427,7 +415,7 @@
             color: var(--text-soft);
         }
 
-        /* Settings & Stats screen */
+        /* Settings */
         .settings-section {
             width: 100%;
             margin-bottom: 1.5rem;
@@ -436,7 +424,6 @@
         .settings-title {
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.2rem;
-            color: var(--text);
             margin-bottom: 0.8rem;
             padding-left: 0.5rem;
         }
@@ -461,7 +448,6 @@
 
         .setting-label {
             font-size: 0.9rem;
-            color: var(--text);
         }
 
         .setting-control {
@@ -490,10 +476,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s;
         }
 
-        .setting-btn:hover, .setting-btn:active {
+        .setting-btn:hover {
             background: var(--accent);
             color: white;
         }
@@ -521,7 +506,6 @@
             font-size: 0.7rem;
             color: var(--text-soft);
             text-transform: uppercase;
-            letter-spacing: 0.05em;
         }
 
         .clear-btn {
@@ -546,28 +530,28 @@
     </header>
 
     <!-- HOME -->
-    <div id="home" class="screen active">
+    <div id="screen-home" class="screen active">
         <button class="btn btn-large" onclick="startPrep()">Commencer le repas</button>
         <div class="btn-row">
-            <button class="btn btn-subtle" onclick="showHistory()">Historique</button>
-            <button class="btn btn-subtle" onclick="showSettings()">Param / Stats</button>
+            <button class="btn btn-subtle" onclick="showScreen('history')">Historique</button>
+            <button class="btn btn-subtle" onclick="showScreen('settings')">Param / Stats</button>
         </div>
     </div>
 
-    <!-- PREPARATION -->
-    <div id="prep" class="screen">
+    <!-- PREP -->
+    <div id="screen-prep" class="screen">
         <div class="breath-circle"></div>
         <p class="prep-text" id="prepText">Trois respirations profondes...</p>
         <div class="prep-dots">
-            <span class="prep-dot active"></span>
-            <span class="prep-dot"></span>
-            <span class="prep-dot"></span>
+            <span class="prep-dot" id="dot0"></span>
+            <span class="prep-dot" id="dot1"></span>
+            <span class="prep-dot" id="dot2"></span>
         </div>
         <button class="btn btn-large" onclick="nextPrep()">Suivant</button>
     </div>
 
     <!-- EATING -->
-    <div id="eating" class="screen">
+    <div id="screen-eating" class="screen">
         <div class="stats-bar">
             <div class="stat">
                 <div class="stat-value" id="biteCount">0</div>
@@ -579,12 +563,27 @@
             </div>
         </div>
 
-        <div class="phase-steps" id="phaseSteps">
-            <div class="phase-step active"><span class="phase-step-label">Poser</span></div>
-            <div class="phase-step"><span class="phase-step-label">Mâcher</span></div>
-            <div class="phase-step"><span class="phase-step-label">Rassembler</span></div>
-            <div class="phase-step"><span class="phase-step-label">Avaler</span></div>
-            <div class="phase-step"><span class="phase-step-label">Vérifier</span></div>
+        <div class="phase-steps">
+            <div class="phase-step" id="step0">
+                <div class="phase-step-bar"></div>
+                <span class="phase-step-label">Poser</span>
+            </div>
+            <div class="phase-step" id="step1">
+                <div class="phase-step-bar"></div>
+                <span class="phase-step-label">Mâcher</span>
+            </div>
+            <div class="phase-step" id="step2">
+                <div class="phase-step-bar"></div>
+                <span class="phase-step-label">Rassembler</span>
+            </div>
+            <div class="phase-step" id="step3">
+                <div class="phase-step-bar"></div>
+                <span class="phase-step-label">Avaler</span>
+            </div>
+            <div class="phase-step" id="step4">
+                <div class="phase-step-bar"></div>
+                <span class="phase-step-label">Vérifier</span>
+            </div>
         </div>
 
         <div class="phase-container">
@@ -593,21 +592,21 @@
             <p class="phase-instruction" id="phaseInstr">Dépose tes couverts. Respire.</p>
         </div>
 
-        <div class="timer-container" id="timerContainer">
-            <svg viewBox="0 0 160 160">
-                <circle class="bg" cx="80" cy="80" r="70"/>
-                <circle class="progress" id="progressCircle" cx="80" cy="80" r="70" 
-                        stroke-dasharray="439.82" stroke-dashoffset="0"/>
+        <div class="timer-container">
+            <svg viewBox="0 0 150 150">
+                <circle class="bg" cx="75" cy="75" r="65"/>
+                <circle class="progress" id="progressCircle" cx="75" cy="75" r="65" 
+                        stroke-dasharray="408.4" stroke-dashoffset="0"/>
             </svg>
             <div class="timer-text" id="timerText">—</div>
         </div>
 
-        <button class="btn btn-large" id="mainBtn" onclick="handleMainAction()">Continuer</button>
-        <button class="btn btn-subtle" onclick="confirmEnd()">Terminer le repas</button>
+        <button class="btn btn-large" id="mainBtn" onclick="onMainClick()">Suivant</button>
+        <button class="btn btn-subtle" onclick="endMeal()">Terminer le repas</button>
     </div>
 
     <!-- END -->
-    <div id="end" class="screen">
+    <div id="screen-end" class="screen">
         <div class="phase-icon" style="font-size:3rem; margin:1rem 0;">✓</div>
         <div class="phase-title">Repas terminé</div>
         
@@ -634,18 +633,18 @@
         </div>
 
         <button class="btn btn-large" onclick="saveMeal()">Enregistrer</button>
-        <button class="btn btn-subtle" onclick="showHome()">Ignorer</button>
+        <button class="btn btn-subtle" onclick="showScreen('home')">Ignorer</button>
     </div>
 
     <!-- HISTORY -->
-    <div id="history" class="screen">
+    <div id="screen-history" class="screen">
         <div class="settings-title">Historique des repas</div>
         <div class="history-list" id="historyList"></div>
-        <button class="btn" onclick="showHome()">Retour</button>
+        <button class="btn" onclick="showScreen('home')">Retour</button>
     </div>
 
     <!-- SETTINGS -->
-    <div id="settings" class="screen">
+    <div id="screen-settings" class="screen">
         <div class="settings-section">
             <div class="settings-title">Paramètres</div>
             <div class="settings-card">
@@ -677,7 +676,7 @@
         <div class="settings-section">
             <div class="settings-title">Statistiques globales</div>
             <div class="settings-card">
-                <div class="global-stats" id="globalStats">
+                <div class="global-stats">
                     <div class="global-stat">
                         <div class="global-stat-value" id="totalMeals">0</div>
                         <div class="global-stat-label">Repas</div>
@@ -695,246 +694,208 @@
                         <div class="global-stat-label">Durée moy.</div>
                     </div>
                 </div>
-                <button class="btn btn-subtle clear-btn" onclick="confirmClearData()">Effacer toutes les données</button>
+                <button class="btn btn-subtle clear-btn" onclick="clearAllData()">Effacer toutes les données</button>
             </div>
         </div>
 
-        <button class="btn" onclick="showHome()">Retour</button>
+        <button class="btn" onclick="showScreen('home')">Retour</button>
     </div>
 
     <script>
-        // ============ STATE ============
-        let currentPhase = 0;
-        let biteCount = 0;
-        let startTime = null;
-        let elapsedInterval = null;
-        let phaseInterval = null;
+        // ========== CONFIG ==========
+        const PHASES = [
+            { title: "Poser", icon: "🥢", instr: "Dépose tes couverts. Respire.", timer: null },
+            { title: "Mâcher", icon: "👄", instr: "Mastique lentement, 15-20 fois.", timer: "chewTime" },
+            { title: "Rassembler", icon: "👅", instr: "Forme le bol avec ta langue.", timer: null },
+            { title: "Avaler", icon: "💧", instr: "Déglutis en conscience.", timer: "swallowTime" },
+            { title: "Vérifier", icon: "✓", instr: "Bouche vide ? Prêt pour la suite.", timer: null }
+        ];
+
+        const PREP_TEXTS = [
+            "Trois respirations profondes...",
+            "Observe ton assiette : couleurs, textures...",
+            "Ton corps se prépare. Tu es prêt."
+        ];
+
+        // ========== STATE ==========
+        let settings = { chewTime: 20, swallowTime: 5, vibration: true };
+        let phase = 0;
+        let bites = 0;
+        let mealStart = null;
         let prepStep = 0;
         let quality = 3;
-        let isTimerRunning = false;
+        let elapsedTimer = null;
+        let countdownTimer = null;
+        let countdownRunning = false;
 
-        // Settings (with defaults)
-        let settings = {
-            chewTime: 20,
-            swallowTime: 5,
-            vibration: true
-        };
+        // ========== INIT ==========
+        loadSettings();
+        updateSettingsUI();
 
-        // Phases configuration
-        const phases = [
-            { title: "Poser", icon: "🥢", instr: "Dépose tes couverts. Respire.", timed: false },
-            { title: "Mâcher", icon: "👄", instr: "Mastique lentement, 15 à 20 fois. Sens les textures.", timed: true, settingKey: 'chewTime' },
-            { title: "Rassembler", icon: "👅", instr: "Forme le bol alimentaire avec ta langue.", timed: false },
-            { title: "Avaler", icon: "💧", instr: "Déglutis en conscience. Sens le passage.", timed: true, settingKey: 'swallowTime' },
-            { title: "Vérifier", icon: "✓", instr: "La bouche est-elle vide ? Prêt pour la prochaine bouchée.", timed: false }
-        ];
-
-        const prepTexts = [
-            "Trois respirations profondes...",
-            "Observe ton assiette : couleurs, textures, vapeur...",
-            "Ton corps passe en mode repos. Tu es prêt."
-        ];
-
-        // ============ INIT ============
-        function init() {
-            loadSettings();
-            updateSettingsDisplay();
-        }
-
-        function loadSettings() {
-            const saved = localStorage.getItem('mindfulSettings');
-            if (saved) {
-                settings = { ...settings, ...JSON.parse(saved) };
-            }
-        }
-
-        function saveSettings() {
-            localStorage.setItem('mindfulSettings', JSON.stringify(settings));
-        }
-
-        // ============ SCREENS ============
-        function showScreen(id) {
+        // ========== SCREENS ==========
+        function showScreen(name) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
+            document.getElementById('screen-' + name).classList.add('active');
+            
+            if (name === 'history') renderHistory();
+            if (name === 'settings') { updateSettingsUI(); updateGlobalStats(); }
+            if (name === 'home') reset();
         }
 
-        function showHome() {
-            resetState();
-            showScreen('home');
-        }
-
-        function showHistory() {
-            renderHistory();
-            showScreen('history');
-        }
-
-        function showSettings() {
-            updateSettingsDisplay();
-            updateGlobalStats();
-            showScreen('settings');
-        }
-
-        // ============ PREPARATION ============
+        // ========== PREP ==========
         function startPrep() {
             prepStep = 0;
-            updatePrepDisplay();
+            updatePrepUI();
             showScreen('prep');
         }
 
-        function updatePrepDisplay() {
-            document.getElementById('prepText').textContent = prepTexts[prepStep];
-            document.querySelectorAll('.prep-dot').forEach((dot, i) => {
-                dot.classList.toggle('active', i === prepStep);
-            });
+        function updatePrepUI() {
+            document.getElementById('prepText').textContent = PREP_TEXTS[prepStep];
+            for (let i = 0; i < 3; i++) {
+                document.getElementById('dot' + i).classList.toggle('active', i === prepStep);
+            }
         }
 
         function nextPrep() {
             prepStep++;
-            if (prepStep >= prepTexts.length) {
+            if (prepStep >= PREP_TEXTS.length) {
                 startEating();
             } else {
-                updatePrepDisplay();
+                updatePrepUI();
             }
         }
 
-        // ============ EATING ============
+        // ========== EATING ==========
         function startEating() {
-            biteCount = 0;
-            currentPhase = 0;
-            startTime = Date.now();
-            isTimerRunning = false;
+            phase = 0;
+            bites = 0;
+            mealStart = Date.now();
+            countdownRunning = false;
             
             showScreen('eating');
-            updateBiteDisplay();
-            updatePhaseDisplay();
+            document.getElementById('biteCount').textContent = '0';
             startElapsedTimer();
+            renderPhase();
         }
 
         function startElapsedTimer() {
-            elapsedInterval = setInterval(() => {
-                const elapsed = Math.floor((Date.now() - startTime) / 1000);
-                document.getElementById('elapsed').textContent = formatTime(elapsed);
+            elapsedTimer = setInterval(() => {
+                const sec = Math.floor((Date.now() - mealStart) / 1000);
+                document.getElementById('elapsed').textContent = formatTime(sec);
             }, 1000);
         }
 
-        function formatTime(seconds) {
-            const m = Math.floor(seconds / 60);
-            const s = seconds % 60;
-            return `${m}:${s.toString().padStart(2, '0')}`;
-        }
-
-        function updateBiteDisplay() {
-            document.getElementById('biteCount').textContent = biteCount;
-        }
-
-        function updatePhaseDisplay() {
-            const phase = phases[currentPhase];
+        function renderPhase() {
+            const p = PHASES[phase];
             
-            // Update phase info
-            document.getElementById('phaseIcon').textContent = phase.icon;
-            document.getElementById('phaseTitle').textContent = phase.title;
-            document.getElementById('phaseInstr').textContent = phase.instr;
+            // Update text
+            document.getElementById('phaseIcon').textContent = p.icon;
+            document.getElementById('phaseTitle').textContent = p.title;
+            document.getElementById('phaseInstr').textContent = p.instr;
             
             // Update step indicators
-            document.querySelectorAll('.phase-step').forEach((step, i) => {
-                step.classList.remove('active', 'done');
-                if (i < currentPhase) step.classList.add('done');
-                if (i === currentPhase) step.classList.add('active');
-            });
+            for (let i = 0; i < 5; i++) {
+                const el = document.getElementById('step' + i);
+                el.classList.remove('active', 'done');
+                if (i < phase) el.classList.add('done');
+                if (i === phase) el.classList.add('active');
+            }
             
-            // Update timer and button
-            const circle = document.getElementById('progressCircle');
-            circle.style.strokeDashoffset = '0';
+            // Reset timer display
+            document.getElementById('progressCircle').style.strokeDashoffset = '0';
             
-            if (phase.timed) {
-                const duration = settings[phase.settingKey];
-                document.getElementById('timerText').textContent = duration;
-                document.getElementById('mainBtn').textContent = "Démarrer";
-                isTimerRunning = false;
+            // Setup button and timer
+            const btn = document.getElementById('mainBtn');
+            if (p.timer) {
+                document.getElementById('timerText').textContent = settings[p.timer];
+                btn.textContent = "Démarrer";
+                btn.disabled = false;
+                countdownRunning = false;
             } else {
                 document.getElementById('timerText').textContent = "—";
-                document.getElementById('mainBtn').textContent = "Suivant";
-                isTimerRunning = false;
+                btn.textContent = "Suivant";
+                btn.disabled = false;
+                countdownRunning = false;
             }
         }
 
-        function handleMainAction() {
-            const phase = phases[currentPhase];
+        function onMainClick() {
+            const p = PHASES[phase];
+            const btn = document.getElementById('mainBtn');
             
-            if (phase.timed && !isTimerRunning) {
-                startPhaseTimer(settings[phase.settingKey]);
-            } else if (!isTimerRunning) {
-                goToNextPhase();
+            if (p.timer && !countdownRunning) {
+                // Start countdown
+                startCountdown(settings[p.timer]);
+            } else if (!countdownRunning) {
+                // No timer, go next
+                advancePhase();
             }
+            // If countdown running, ignore click
         }
 
-        function startPhaseTimer(duration) {
-            isTimerRunning = true;
+        function startCountdown(duration) {
+            countdownRunning = true;
             let remaining = duration;
-            const circumference = 439.82;
+            const circumference = 408.4;
             const circle = document.getElementById('progressCircle');
-            const timerText = document.getElementById('timerText');
+            const text = document.getElementById('timerText');
+            const btn = document.getElementById('mainBtn');
             
-            document.getElementById('mainBtn').textContent = "...";
-            timerText.textContent = remaining;
+            btn.textContent = "...";
+            btn.disabled = true;
+            text.textContent = remaining;
             
-            phaseInterval = setInterval(() => {
+            countdownTimer = setInterval(() => {
                 remaining--;
-                timerText.textContent = remaining;
-                timerText.classList.add('pulse');
-                setTimeout(() => timerText.classList.remove('pulse'), 300);
-                
-                const offset = circumference * (1 - remaining / duration);
-                circle.style.strokeDashoffset = offset;
+                text.textContent = remaining;
+                circle.style.strokeDashoffset = circumference * (1 - remaining / duration);
                 
                 if (remaining <= 0) {
-                    clearInterval(phaseInterval);
-                    phaseInterval = null;
-                    isTimerRunning = false;
+                    clearInterval(countdownTimer);
+                    countdownTimer = null;
+                    countdownRunning = false;
                     
                     if (settings.vibration && navigator.vibrate) {
                         navigator.vibrate([100, 50, 100]);
                     }
                     
-                    document.getElementById('mainBtn').textContent = "Suivant";
+                    // Auto-advance after timer completes
+                    advancePhase();
                 }
             }, 1000);
         }
 
-        function goToNextPhase() {
-            if (phaseInterval) {
-                clearInterval(phaseInterval);
-                phaseInterval = null;
+        function advancePhase() {
+            // Clear any timer
+            if (countdownTimer) {
+                clearInterval(countdownTimer);
+                countdownTimer = null;
             }
-            isTimerRunning = false;
+            countdownRunning = false;
             
-            currentPhase++;
+            phase++;
             
-            if (currentPhase >= phases.length) {
-                // Completed one bite cycle
-                biteCount++;
-                updateBiteDisplay();
-                currentPhase = 0;
+            if (phase >= PHASES.length) {
+                // Completed full bite cycle
+                bites++;
+                document.getElementById('biteCount').textContent = bites;
+                phase = 0;
                 
                 if (settings.vibration && navigator.vibrate) {
                     navigator.vibrate(200);
                 }
             }
             
-            updatePhaseDisplay();
-        }
-
-        function confirmEnd() {
-            endMeal();
+            renderPhase();
         }
 
         function endMeal() {
-            if (elapsedInterval) clearInterval(elapsedInterval);
-            if (phaseInterval) clearInterval(phaseInterval);
-            elapsedInterval = null;
-            phaseInterval = null;
+            if (elapsedTimer) clearInterval(elapsedTimer);
+            if (countdownTimer) clearInterval(countdownTimer);
+            elapsedTimer = null;
+            countdownTimer = null;
             
-            document.getElementById('finalBites').textContent = biteCount;
+            document.getElementById('finalBites').textContent = bites;
             document.getElementById('finalTime').textContent = document.getElementById('elapsed').textContent;
             
             quality = 3;
@@ -953,28 +914,22 @@
         }
 
         function saveMeal() {
-            if (biteCount === 0 && !confirm("Aucune bouchée enregistrée. Sauvegarder quand même ?")) {
-                return;
-            }
-            
             const meals = JSON.parse(localStorage.getItem('mindfulMeals') || '[]');
-            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const duration = Math.floor((Date.now() - mealStart) / 1000);
             
             meals.unshift({
                 date: new Date().toISOString(),
-                bites: biteCount,
-                duration: elapsed,
+                bites: bites,
+                duration: duration,
                 quality: quality
             });
             
-            // Keep last 50 meals
             while (meals.length > 50) meals.pop();
-            
             localStorage.setItem('mindfulMeals', JSON.stringify(meals));
-            showHome();
+            showScreen('home');
         }
 
-        // ============ HISTORY ============
+        // ========== HISTORY ==========
         function renderHistory() {
             const meals = JSON.parse(localStorage.getItem('mindfulMeals') || '[]');
             const list = document.getElementById('historyList');
@@ -984,24 +939,17 @@
                 return;
             }
             
-            list.innerHTML = meals.map((meal, i) => {
-                const date = new Date(meal.date);
-                const dateStr = date.toLocaleDateString('fr-FR', {
-                    day: 'numeric',
-                    month: 'short',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                });
-                
-                const qualityDots = '◆'.repeat(meal.quality) + '◇'.repeat(5 - meal.quality);
-                
+            list.innerHTML = meals.map((m, i) => {
+                const d = new Date(m.date);
+                const dateStr = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+                const dots = '◆'.repeat(m.quality) + '◇'.repeat(5 - m.quality);
                 return `
                     <div class="history-item">
                         <div class="history-date">${dateStr}</div>
                         <div class="history-meta">
-                            <span>${meal.bites}b</span>
-                            <span>${formatTime(meal.duration)}</span>
-                            <span class="history-quality"><span>${qualityDots}</span></span>
+                            <span>${m.bites}b</span>
+                            <span>${formatTime(m.duration)}</span>
+                            <span style="color:var(--highlight)">${dots}</span>
                             <button class="delete-btn" onclick="deleteMeal(${i})">✕</button>
                         </div>
                     </div>
@@ -1009,39 +957,45 @@
             }).join('');
         }
 
-        function deleteMeal(index) {
+        function deleteMeal(i) {
             const meals = JSON.parse(localStorage.getItem('mindfulMeals') || '[]');
-            meals.splice(index, 1);
+            meals.splice(i, 1);
             localStorage.setItem('mindfulMeals', JSON.stringify(meals));
             renderHistory();
         }
 
-        // ============ SETTINGS ============
-        function adjustSetting(key, delta) {
-            const mins = { chewTime: 5, swallowTime: 2 };
-            const maxs = { chewTime: 60, swallowTime: 20 };
-            
-            settings[key] = Math.max(mins[key], Math.min(maxs[key], settings[key] + delta));
-            saveSettings();
-            updateSettingsDisplay();
+        // ========== SETTINGS ==========
+        function loadSettings() {
+            const saved = localStorage.getItem('mindfulSettings');
+            if (saved) settings = { ...settings, ...JSON.parse(saved) };
         }
 
-        function toggleVibration() {
-            settings.vibration = !settings.vibration;
-            saveSettings();
-            updateSettingsDisplay();
+        function saveSettings() {
+            localStorage.setItem('mindfulSettings', JSON.stringify(settings));
         }
 
-        function updateSettingsDisplay() {
+        function updateSettingsUI() {
             document.getElementById('chewTimeVal').textContent = settings.chewTime;
             document.getElementById('swallowTimeVal').textContent = settings.swallowTime;
             document.getElementById('vibrationBtn').textContent = settings.vibration ? '✓' : '✕';
             document.getElementById('vibrationBtn').style.opacity = settings.vibration ? '1' : '0.4';
         }
 
+        function adjustSetting(key, delta) {
+            const limits = { chewTime: [5, 60], swallowTime: [2, 20] };
+            settings[key] = Math.max(limits[key][0], Math.min(limits[key][1], settings[key] + delta));
+            saveSettings();
+            updateSettingsUI();
+        }
+
+        function toggleVibration() {
+            settings.vibration = !settings.vibration;
+            saveSettings();
+            updateSettingsUI();
+        }
+
         function updateGlobalStats() {
             const meals = JSON.parse(localStorage.getItem('mindfulMeals') || '[]');
-            
             document.getElementById('totalMeals').textContent = meals.length;
             
             if (meals.length === 0) {
@@ -1051,40 +1005,43 @@
                 return;
             }
             
-            const totalBites = meals.reduce((sum, m) => sum + m.bites, 0);
-            const avgQuality = meals.reduce((sum, m) => sum + m.quality, 0) / meals.length;
-            const avgDuration = meals.reduce((sum, m) => sum + m.duration, 0) / meals.length;
+            const totalBites = meals.reduce((s, m) => s + m.bites, 0);
+            const avgQ = meals.reduce((s, m) => s + m.quality, 0) / meals.length;
+            const avgD = meals.reduce((s, m) => s + m.duration, 0) / meals.length;
             
             document.getElementById('totalBites').textContent = totalBites;
-            document.getElementById('avgQuality').textContent = avgQuality.toFixed(1);
-            document.getElementById('avgDuration').textContent = formatTime(Math.round(avgDuration));
+            document.getElementById('avgQuality').textContent = avgQ.toFixed(1);
+            document.getElementById('avgDuration').textContent = formatTime(Math.round(avgD));
         }
 
-        function confirmClearData() {
+        function clearAllData() {
             if (confirm("Effacer tous les repas et paramètres ?")) {
                 localStorage.removeItem('mindfulMeals');
                 localStorage.removeItem('mindfulSettings');
                 settings = { chewTime: 20, swallowTime: 5, vibration: true };
-                updateSettingsDisplay();
+                updateSettingsUI();
                 updateGlobalStats();
             }
         }
 
-        // ============ UTILS ============
-        function resetState() {
-            if (elapsedInterval) clearInterval(elapsedInterval);
-            if (phaseInterval) clearInterval(phaseInterval);
-            elapsedInterval = null;
-            phaseInterval = null;
-            currentPhase = 0;
-            biteCount = 0;
-            startTime = null;
-            prepStep = 0;
-            isTimerRunning = false;
+        // ========== UTILS ==========
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return m + ':' + s.toString().padStart(2, '0');
         }
 
-        // Init on load
-        init();
+        function reset() {
+            if (elapsedTimer) clearInterval(elapsedTimer);
+            if (countdownTimer) clearInterval(countdownTimer);
+            elapsedTimer = null;
+            countdownTimer = null;
+            phase = 0;
+            bites = 0;
+            mealStart = null;
+            prepStep = 0;
+            countdownRunning = false;
+        }
     </script>
 </body>
 </html>
