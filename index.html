@@ -1,0 +1,1090 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>息 Repas Conscient</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f4ef;
+            --bg-warm: #ede8df;
+            --text: #3d3a36;
+            --text-soft: #6b6560;
+            --accent: #8b9e8b;
+            --accent-deep: #5d6f5d;
+            --highlight: #d4a574;
+            --shadow: rgba(61, 58, 54, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Zen Kaku Gothic New', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem 1rem;
+            background-image: 
+                radial-gradient(ellipse at 20% 20%, rgba(139, 158, 139, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(212, 165, 116, 0.06) 0%, transparent 50%);
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 2rem;
+            letter-spacing: 0.15em;
+            color: var(--text);
+        }
+
+        .subtitle {
+            font-size: 0.75rem;
+            color: var(--text-soft);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--bg-warm);
+            border: 1px solid rgba(139, 158, 139, 0.3);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            padding: 1.1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px var(--shadow);
+            margin: 0.4rem;
+            min-width: 160px;
+        }
+
+        .btn:hover, .btn:active {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .btn-large {
+            padding: 1.4rem 2.5rem;
+            font-size: 1.05rem;
+            min-width: 200px;
+        }
+
+        .btn-subtle {
+            background: transparent;
+            border: 1px dashed rgba(107, 101, 96, 0.3);
+            font-size: 0.8rem;
+            padding: 0.7rem 1.2rem;
+            min-width: auto;
+            box-shadow: none;
+        }
+
+        .btn-subtle:hover, .btn-subtle:active {
+            background: var(--bg-warm);
+            color: var(--text);
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 1.5rem;
+            background: var(--bg-warm);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--accent-deep);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: var(--text-soft);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* Phase steps indicator */
+        .phase-steps {
+            display: flex;
+            justify-content: center;
+            gap: 0.4rem;
+            margin: 1rem 0;
+            width: 100%;
+        }
+
+        .phase-step {
+            flex: 1;
+            max-width: 60px;
+            height: 6px;
+            background: var(--bg-warm);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .phase-step.active {
+            background: var(--accent);
+        }
+
+        .phase-step.done {
+            background: var(--accent-deep);
+        }
+
+        .phase-step-label {
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.55rem;
+            color: var(--text-soft);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .phase-step.active .phase-step-label {
+            opacity: 1;
+            color: var(--accent-deep);
+        }
+
+        /* Phase display */
+        .phase-container {
+            text-align: center;
+            padding: 1rem;
+            width: 100%;
+        }
+
+        .phase-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-instruction {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            line-height: 1.6;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* Timer circle */
+        .timer-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 1.5rem auto;
+        }
+
+        .timer-container svg {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+
+        .timer-container circle {
+            fill: none;
+            stroke-width: 4;
+        }
+
+        .timer-container .bg {
+            stroke: var(--bg-warm);
+        }
+
+        .timer-container .progress {
+            stroke: var(--accent);
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.3s linear;
+        }
+
+        .timer-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--text);
+        }
+
+        .timer-text.pulse {
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* Breathing */
+        .breath-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+            margin: 1.5rem auto;
+            animation: breathe 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.08); opacity: 0.9; }
+        }
+
+        .prep-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            text-align: center;
+            color: var(--text);
+            line-height: 1.6;
+            margin: 1rem 0;
+        }
+
+        .prep-dots {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .prep-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--bg-warm);
+            border: 1px solid var(--accent);
+            transition: all 0.2s;
+        }
+
+        .prep-dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+
+        /* Quality rating */
+        .quality-section {
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .quality-label {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+            margin-bottom: 0.8rem;
+        }
+
+        .quality-buttons {
+            display: flex;
+            gap: 0.6rem;
+            justify-content: center;
+        }
+
+        .quality-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--bg-warm);
+            background: transparent;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--text-soft);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quality-btn:hover, .quality-btn.selected {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* History */
+        .history-list {
+            width: 100%;
+            max-height: 50vh;
+            overflow-y: auto;
+            padding: 0.5rem 0;
+        }
+
+        .history-item {
+            background: var(--bg-warm);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-date {
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .history-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.8rem;
+            color: var(--text-soft);
+        }
+
+        .history-quality {
+            display: flex;
+            gap: 2px;
+        }
+
+        .history-quality span {
+            color: var(--highlight);
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-soft);
+            cursor: pointer;
+            padding: 0.3rem;
+            font-size: 0.9rem;
+            opacity: 0.4;
+            transition: opacity 0.2s;
+        }
+
+        .delete-btn:hover {
+            opacity: 1;
+            color: #b55;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-soft);
+        }
+
+        /* Settings & Stats screen */
+        .settings-section {
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        .settings-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+        }
+
+        .settings-card {
+            background: var(--bg-warm);
+            border-radius: 16px;
+            padding: 1.2rem;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(107, 101, 96, 0.1);
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .setting-control {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .setting-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--accent-deep);
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .setting-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .setting-btn:hover, .setting-btn:active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .global-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .global-stat {
+            background: rgba(139, 158, 139, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .global-stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--accent-deep);
+        }
+
+        .global-stat-label {
+            font-size: 0.7rem;
+            color: var(--text-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .clear-btn {
+            margin-top: 1rem;
+            background: transparent;
+            border: 1px solid #c77;
+            color: #a55;
+            font-size: 0.8rem;
+            padding: 0.6rem 1rem;
+        }
+
+        .clear-btn:hover {
+            background: #c77;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>息 Repas</h1>
+        <p class="subtitle">Pleine conscience</p>
+    </header>
+
+    <!-- HOME -->
+    <div id="home" class="screen active">
+        <button class="btn btn-large" onclick="startPrep()">Commencer le repas</button>
+        <div class="btn-row">
+            <button class="btn btn-subtle" onclick="showHistory()">Historique</button>
+            <button class="btn btn-subtle" onclick="showSettings()">Param / Stats</button>
+        </div>
+    </div>
+
+    <!-- PREPARATION -->
+    <div id="prep" class="screen">
+        <div class="breath-circle"></div>
+        <p class="prep-text" id="prepText">Trois respirations profondes...</p>
+        <div class="prep-dots">
+            <span class="prep-dot active"></span>
+            <span class="prep-dot"></span>
+            <span class="prep-dot"></span>
+        </div>
+        <button class="btn btn-large" onclick="nextPrep()">Suivant</button>
+    </div>
+
+    <!-- EATING -->
+    <div id="eating" class="screen">
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-value" id="biteCount">0</div>
+                <div class="stat-label">Bouchées</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="elapsed">0:00</div>
+                <div class="stat-label">Temps</div>
+            </div>
+        </div>
+
+        <div class="phase-steps" id="phaseSteps">
+            <div class="phase-step active"><span class="phase-step-label">Poser</span></div>
+            <div class="phase-step"><span class="phase-step-label">Mâcher</span></div>
+            <div class="phase-step"><span class="phase-step-label">Rassembler</span></div>
+            <div class="phase-step"><span class="phase-step-label">Avaler</span></div>
+            <div class="phase-step"><span class="phase-step-label">Vérifier</span></div>
+        </div>
+
+        <div class="phase-container">
+            <div class="phase-icon" id="phaseIcon">🥢</div>
+            <div class="phase-title" id="phaseTitle">Poser</div>
+            <p class="phase-instruction" id="phaseInstr">Dépose tes couverts. Respire.</p>
+        </div>
+
+        <div class="timer-container" id="timerContainer">
+            <svg viewBox="0 0 160 160">
+                <circle class="bg" cx="80" cy="80" r="70"/>
+                <circle class="progress" id="progressCircle" cx="80" cy="80" r="70" 
+                        stroke-dasharray="439.82" stroke-dashoffset="0"/>
+            </svg>
+            <div class="timer-text" id="timerText">—</div>
+        </div>
+
+        <button class="btn btn-large" id="mainBtn" onclick="handleMainAction()">Continuer</button>
+        <button class="btn btn-subtle" onclick="confirmEnd()">Terminer le repas</button>
+    </div>
+
+    <!-- END -->
+    <div id="end" class="screen">
+        <div class="phase-icon" style="font-size:3rem; margin:1rem 0;">✓</div>
+        <div class="phase-title">Repas terminé</div>
+        
+        <div class="stats-bar" style="margin: 1.5rem 0;">
+            <div class="stat">
+                <div class="stat-value" id="finalBites">0</div>
+                <div class="stat-label">Bouchées</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="finalTime">0:00</div>
+                <div class="stat-label">Durée</div>
+            </div>
+        </div>
+
+        <div class="quality-section">
+            <p class="quality-label">Facilité de déglutition</p>
+            <div class="quality-buttons" id="qualityBtns">
+                <button class="quality-btn" onclick="setQuality(1)">1</button>
+                <button class="quality-btn" onclick="setQuality(2)">2</button>
+                <button class="quality-btn selected" onclick="setQuality(3)">3</button>
+                <button class="quality-btn" onclick="setQuality(4)">4</button>
+                <button class="quality-btn" onclick="setQuality(5)">5</button>
+            </div>
+        </div>
+
+        <button class="btn btn-large" onclick="saveMeal()">Enregistrer</button>
+        <button class="btn btn-subtle" onclick="showHome()">Ignorer</button>
+    </div>
+
+    <!-- HISTORY -->
+    <div id="history" class="screen">
+        <div class="settings-title">Historique des repas</div>
+        <div class="history-list" id="historyList"></div>
+        <button class="btn" onclick="showHome()">Retour</button>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="settings" class="screen">
+        <div class="settings-section">
+            <div class="settings-title">Paramètres</div>
+            <div class="settings-card">
+                <div class="setting-row">
+                    <span class="setting-label">Durée mastication (sec)</span>
+                    <div class="setting-control">
+                        <button class="setting-btn" onclick="adjustSetting('chewTime', -5)">−</button>
+                        <span class="setting-value" id="chewTimeVal">20</span>
+                        <button class="setting-btn" onclick="adjustSetting('chewTime', 5)">+</button>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">Durée déglutition (sec)</span>
+                    <div class="setting-control">
+                        <button class="setting-btn" onclick="adjustSetting('swallowTime', -2)">−</button>
+                        <span class="setting-value" id="swallowTimeVal">5</span>
+                        <button class="setting-btn" onclick="adjustSetting('swallowTime', 2)">+</button>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">Vibration</span>
+                    <div class="setting-control">
+                        <button class="setting-btn" id="vibrationBtn" onclick="toggleVibration()">✓</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="settings-title">Statistiques globales</div>
+            <div class="settings-card">
+                <div class="global-stats" id="globalStats">
+                    <div class="global-stat">
+                        <div class="global-stat-value" id="totalMeals">0</div>
+                        <div class="global-stat-label">Repas</div>
+                    </div>
+                    <div class="global-stat">
+                        <div class="global-stat-value" id="totalBites">0</div>
+                        <div class="global-stat-label">Bouchées</div>
+                    </div>
+                    <div class="global-stat">
+                        <div class="global-stat-value" id="avgQuality">—</div>
+                        <div class="global-stat-label">Qualité moy.</div>
+                    </div>
+                    <div class="global-stat">
+                        <div class="global-stat-value" id="avgDuration">—</div>
+                        <div class="global-stat-label">Durée moy.</div>
+                    </div>
+                </div>
+                <button class="btn btn-subtle clear-btn" onclick="confirmClearData()">Effacer toutes les données</button>
+            </div>
+        </div>
+
+        <button class="btn" onclick="showHome()">Retour</button>
+    </div>
+
+    <script>
+        // ============ STATE ============
+        let currentPhase = 0;
+        let biteCount = 0;
+        let startTime = null;
+        let elapsedInterval = null;
+        let phaseInterval = null;
+        let prepStep = 0;
+        let quality = 3;
+        let isTimerRunning = false;
+
+        // Settings (with defaults)
+        let settings = {
+            chewTime: 20,
+            swallowTime: 5,
+            vibration: true
+        };
+
+        // Phases configuration
+        const phases = [
+            { title: "Poser", icon: "🥢", instr: "Dépose tes couverts. Respire.", timed: false },
+            { title: "Mâcher", icon: "👄", instr: "Mastique lentement, 15 à 20 fois. Sens les textures.", timed: true, settingKey: 'chewTime' },
+            { title: "Rassembler", icon: "👅", instr: "Forme le bol alimentaire avec ta langue.", timed: false },
+            { title: "Avaler", icon: "💧", instr: "Déglutis en conscience. Sens le passage.", timed: true, settingKey: 'swallowTime' },
+            { title: "Vérifier", icon: "✓", instr: "La bouche est-elle vide ? Prêt pour la prochaine bouchée.", timed: false }
+        ];
+
+        const prepTexts = [
+            "Trois respirations profondes...",
+            "Observe ton assiette : couleurs, textures, vapeur...",
+            "Ton corps passe en mode repos. Tu es prêt."
+        ];
+
+        // ============ INIT ============
+        function init() {
+            loadSettings();
+            updateSettingsDisplay();
+        }
+
+        function loadSettings() {
+            const saved = localStorage.getItem('mindfulSettings');
+            if (saved) {
+                settings = { ...settings, ...JSON.parse(saved) };
+            }
+        }
+
+        function saveSettings() {
+            localStorage.setItem('mindfulSettings', JSON.stringify(settings));
+        }
+
+        // ============ SCREENS ============
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function showHome() {
+            resetState();
+            showScreen('home');
+        }
+
+        function showHistory() {
+            renderHistory();
+            showScreen('history');
+        }
+
+        function showSettings() {
+            updateSettingsDisplay();
+            updateGlobalStats();
+            showScreen('settings');
+        }
+
+        // ============ PREPARATION ============
+        function startPrep() {
+            prepStep = 0;
+            updatePrepDisplay();
+            showScreen('prep');
+        }
+
+        function updatePrepDisplay() {
+            document.getElementById('prepText').textContent = prepTexts[prepStep];
+            document.querySelectorAll('.prep-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === prepStep);
+            });
+        }
+
+        function nextPrep() {
+            prepStep++;
+            if (prepStep >= prepTexts.length) {
+                startEating();
+            } else {
+                updatePrepDisplay();
+            }
+        }
+
+        // ============ EATING ============
+        function startEating() {
+            biteCount = 0;
+            currentPhase = 0;
+            startTime = Date.now();
+            isTimerRunning = false;
+            
+            showScreen('eating');
+            updateBiteDisplay();
+            updatePhaseDisplay();
+            startElapsedTimer();
+        }
+
+        function startElapsedTimer() {
+            elapsedInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                document.getElementById('elapsed').textContent = formatTime(elapsed);
+            }, 1000);
+        }
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${m}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function updateBiteDisplay() {
+            document.getElementById('biteCount').textContent = biteCount;
+        }
+
+        function updatePhaseDisplay() {
+            const phase = phases[currentPhase];
+            
+            // Update phase info
+            document.getElementById('phaseIcon').textContent = phase.icon;
+            document.getElementById('phaseTitle').textContent = phase.title;
+            document.getElementById('phaseInstr').textContent = phase.instr;
+            
+            // Update step indicators
+            document.querySelectorAll('.phase-step').forEach((step, i) => {
+                step.classList.remove('active', 'done');
+                if (i < currentPhase) step.classList.add('done');
+                if (i === currentPhase) step.classList.add('active');
+            });
+            
+            // Update timer and button
+            const circle = document.getElementById('progressCircle');
+            circle.style.strokeDashoffset = '0';
+            
+            if (phase.timed) {
+                const duration = settings[phase.settingKey];
+                document.getElementById('timerText').textContent = duration;
+                document.getElementById('mainBtn').textContent = "Démarrer";
+                isTimerRunning = false;
+            } else {
+                document.getElementById('timerText').textContent = "—";
+                document.getElementById('mainBtn').textContent = "Suivant";
+                isTimerRunning = false;
+            }
+        }
+
+        function handleMainAction() {
+            const phase = phases[currentPhase];
+            
+            if (phase.timed && !isTimerRunning) {
+                startPhaseTimer(settings[phase.settingKey]);
+            } else if (!isTimerRunning) {
+                goToNextPhase();
+            }
+        }
+
+        function startPhaseTimer(duration) {
+            isTimerRunning = true;
+            let remaining = duration;
+            const circumference = 439.82;
+            const circle = document.getElementById('progressCircle');
+            const timerText = document.getElementById('timerText');
+            
+            document.getElementById('mainBtn').textContent = "...";
+            timerText.textContent = remaining;
+            
+            phaseInterval = setInterval(() => {
+                remaining--;
+                timerText.textContent = remaining;
+                timerText.classList.add('pulse');
+                setTimeout(() => timerText.classList.remove('pulse'), 300);
+                
+                const offset = circumference * (1 - remaining / duration);
+                circle.style.strokeDashoffset = offset;
+                
+                if (remaining <= 0) {
+                    clearInterval(phaseInterval);
+                    phaseInterval = null;
+                    isTimerRunning = false;
+                    
+                    if (settings.vibration && navigator.vibrate) {
+                        navigator.vibrate([100, 50, 100]);
+                    }
+                    
+                    document.getElementById('mainBtn').textContent = "Suivant";
+                }
+            }, 1000);
+        }
+
+        function goToNextPhase() {
+            if (phaseInterval) {
+                clearInterval(phaseInterval);
+                phaseInterval = null;
+            }
+            isTimerRunning = false;
+            
+            currentPhase++;
+            
+            if (currentPhase >= phases.length) {
+                // Completed one bite cycle
+                biteCount++;
+                updateBiteDisplay();
+                currentPhase = 0;
+                
+                if (settings.vibration && navigator.vibrate) {
+                    navigator.vibrate(200);
+                }
+            }
+            
+            updatePhaseDisplay();
+        }
+
+        function confirmEnd() {
+            endMeal();
+        }
+
+        function endMeal() {
+            if (elapsedInterval) clearInterval(elapsedInterval);
+            if (phaseInterval) clearInterval(phaseInterval);
+            elapsedInterval = null;
+            phaseInterval = null;
+            
+            document.getElementById('finalBites').textContent = biteCount;
+            document.getElementById('finalTime').textContent = document.getElementById('elapsed').textContent;
+            
+            quality = 3;
+            document.querySelectorAll('.quality-btn').forEach((btn, i) => {
+                btn.classList.toggle('selected', i === 2);
+            });
+            
+            showScreen('end');
+        }
+
+        function setQuality(q) {
+            quality = q;
+            document.querySelectorAll('.quality-btn').forEach((btn, i) => {
+                btn.classList.toggle('selected', i === q - 1);
+            });
+        }
+
+        function saveMeal() {
+            if (biteCount === 0 && !confirm("Aucune bouchée enregistrée. Sauvegarder quand même ?")) {
+                return;
+            }
+            
+            const meals = JSON.parse(localStorage.getItem('mindfulMeals') || '[]');
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            
+            meals.unshift({
+                date: new Date().toISOString(),
+                bites: biteCount,
+                duration: elapsed,
+                quality: quality
+            });
+            
+            // Keep last 50 meals
+            while (meals.length > 50) meals.pop();
+            
+            localStorage.setItem('mindfulMeals', JSON.stringify(meals));
+            showHome();
+        }
+
+        // ============ HISTORY ============
+        function renderHistory() {
+            const meals = JSON.parse(localStorage.getItem('mindfulMeals') || '[]');
+            const list = document.getElementById('historyList');
+            
+            if (meals.length === 0) {
+                list.innerHTML = '<div class="empty-state">Aucun repas enregistré</div>';
+                return;
+            }
+            
+            list.innerHTML = meals.map((meal, i) => {
+                const date = new Date(meal.date);
+                const dateStr = date.toLocaleDateString('fr-FR', {
+                    day: 'numeric',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                const qualityDots = '◆'.repeat(meal.quality) + '◇'.repeat(5 - meal.quality);
+                
+                return `
+                    <div class="history-item">
+                        <div class="history-date">${dateStr}</div>
+                        <div class="history-meta">
+                            <span>${meal.bites}b</span>
+                            <span>${formatTime(meal.duration)}</span>
+                            <span class="history-quality"><span>${qualityDots}</span></span>
+                            <button class="delete-btn" onclick="deleteMeal(${i})">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteMeal(index) {
+            const meals = JSON.parse(localStorage.getItem('mindfulMeals') || '[]');
+            meals.splice(index, 1);
+            localStorage.setItem('mindfulMeals', JSON.stringify(meals));
+            renderHistory();
+        }
+
+        // ============ SETTINGS ============
+        function adjustSetting(key, delta) {
+            const mins = { chewTime: 5, swallowTime: 2 };
+            const maxs = { chewTime: 60, swallowTime: 20 };
+            
+            settings[key] = Math.max(mins[key], Math.min(maxs[key], settings[key] + delta));
+            saveSettings();
+            updateSettingsDisplay();
+        }
+
+        function toggleVibration() {
+            settings.vibration = !settings.vibration;
+            saveSettings();
+            updateSettingsDisplay();
+        }
+
+        function updateSettingsDisplay() {
+            document.getElementById('chewTimeVal').textContent = settings.chewTime;
+            document.getElementById('swallowTimeVal').textContent = settings.swallowTime;
+            document.getElementById('vibrationBtn').textContent = settings.vibration ? '✓' : '✕';
+            document.getElementById('vibrationBtn').style.opacity = settings.vibration ? '1' : '0.4';
+        }
+
+        function updateGlobalStats() {
+            const meals = JSON.parse(localStorage.getItem('mindfulMeals') || '[]');
+            
+            document.getElementById('totalMeals').textContent = meals.length;
+            
+            if (meals.length === 0) {
+                document.getElementById('totalBites').textContent = '0';
+                document.getElementById('avgQuality').textContent = '—';
+                document.getElementById('avgDuration').textContent = '—';
+                return;
+            }
+            
+            const totalBites = meals.reduce((sum, m) => sum + m.bites, 0);
+            const avgQuality = meals.reduce((sum, m) => sum + m.quality, 0) / meals.length;
+            const avgDuration = meals.reduce((sum, m) => sum + m.duration, 0) / meals.length;
+            
+            document.getElementById('totalBites').textContent = totalBites;
+            document.getElementById('avgQuality').textContent = avgQuality.toFixed(1);
+            document.getElementById('avgDuration').textContent = formatTime(Math.round(avgDuration));
+        }
+
+        function confirmClearData() {
+            if (confirm("Effacer tous les repas et paramètres ?")) {
+                localStorage.removeItem('mindfulMeals');
+                localStorage.removeItem('mindfulSettings');
+                settings = { chewTime: 20, swallowTime: 5, vibration: true };
+                updateSettingsDisplay();
+                updateGlobalStats();
+            }
+        }
+
+        // ============ UTILS ============
+        function resetState() {
+            if (elapsedInterval) clearInterval(elapsedInterval);
+            if (phaseInterval) clearInterval(phaseInterval);
+            elapsedInterval = null;
+            phaseInterval = null;
+            currentPhase = 0;
+            biteCount = 0;
+            startTime = null;
+            prepStep = 0;
+            isTimerRunning = false;
+        }
+
+        // Init on load
+        init();
+    </script>
+</body>
+</html>
